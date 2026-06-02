@@ -234,7 +234,7 @@ def write_sarif(result: ScanResult, path: Path) -> Path:
                     "driver": {
                         "name": result.tool,
                         "version": result.version,
-                        "informationUri": "https://github.com/ch3nx/java-sec-atlas",
+                        "informationUri": "https://github.com/Team-intN18-SoybeanSeclab/JavaSecAtlas",
                         "rules": list(rules.values()),
                     }
                 },
