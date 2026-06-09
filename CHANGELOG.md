@@ -24,6 +24,9 @@ All notable changes to JavaSecAtlas will be documented in this file.
 - Vulnerable Spring demo project for smoke testing.
 - Unit tests and GitHub Actions CI workflow.
 - Architecture and rule-authoring documentation.
+- Demo result documentation for the built-in Spring vulnerable project.
+- Project brief, 5-minute walkthrough, release notes, and screenshot asset placeholders for portfolio/release preparation.
+- README sections for verifiable status, demo output, showcase materials, and capability boundaries.
 
 ### Security and Scope
 
@@ -41,6 +44,6 @@ All notable changes to JavaSecAtlas will be documented in this file.
 ### Next
 
 - Add official release assets and screenshots.
-- Add an English README or project summary.
+- Add an English README.
 - Validate the scanner against Apache Shiro and Apache Dubbo in a read-only, responsible research workflow.
 - Build a v0.2 roadmap around SARIF import, configurable rules, better Java parsing, and regression samples.

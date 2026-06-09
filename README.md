@@ -6,6 +6,26 @@ JavaSecAtlas 是一个轻量级 Java 安全审计工作区，用于攻击面提�
 
 > 当前状态：`v0.1.0-alpha`。本项目使用实用型启发式规则，配合可选 AI 复核。不声称具备完整污点分析能力，也不直接确认漏洞可利用性。
 
+## 当前可验证状态
+
+| 项目 | 状态 |
+|---|---|
+| 版本 | `v0.1.0-alpha` |
+| 运行方式 | Windows 一键启动、CLI、Python module |
+| Demo 目标 | `examples/spring-vuln-demo` |
+| Demo 扫描结果 | 2 个 Java 文件、5 个 Spring 路由、14 条 findings |
+| 报告格式 | JSON、Markdown、HTML、SARIF |
+| 测试 | `python -m unittest discover -s tests`，4 个测试通过 |
+| 当前定位 | 轻量级审计工作区 / 规则原型 / AI 辅助复核流程 |
+
+## 展示材料
+
+- [Demo 扫描结果](docs/demo-results.md)
+- [项目简介卡片](docs/project-brief.md)
+- [5 分钟项目讲解](docs/project-walkthrough.md)
+- [v0.1.0-alpha Release Notes](docs/release-v0.1.0-alpha.md)
+- [截图占位说明](docs/assets/README.md)
+
 ## 功能概览
 
 - 识别 Maven、Gradle 等 Java 项目元数据。
@@ -80,6 +100,14 @@ reports/
 ```
 
 ## GUI 工作台
+
+截图可放在 `docs/assets/`。当前仓库先保留截图文件名约定，避免在没有图片时展示失效链接。
+
+- `docs/assets/gui-overview.png`：GUI 首页和扫描概览。
+- `docs/assets/finding-detail.png`：finding 详情、源码上下文和修复建议。
+- `docs/assets/agent-review.png`：Agent 单项复核或批量复核输出。
+- `docs/assets/html-report.png`：HTML 报告。
+- `docs/assets/sarif-report.png`：SARIF 报告或导入效果。
 
 ### 键盘快捷键
 
@@ -202,6 +230,14 @@ JavaSecAtlas v0.1.0 的规则刻意保持简单、可审计：
 4. 生成带有置信度和修复建议的 finding。
 
 这种方式适合审计准备、报告生成和规则原型开发，但不会假装可以替代 CodeQL、Semgrep 或完整的跨过程数据流引擎。
+
+## 能力边界
+
+- 当前规则是启发式扫描和审计辅助，不是完整跨过程污点分析。
+- finding 表示可疑审计线索，不表示漏洞已经可利用。
+- Agent 复核用于辅助阅读、追问和修复建议生成，不替代人工验证。
+- 大型开源项目审计、私有安全报告或公开漏洞结论，需要基于独立复现、影响评估和负责任披露流程。
+- 本项目仅用于授权代码审计、内部 AppSec 流程、开源安全研究和防御性规则开发。
 
 ## 项目结构
 
