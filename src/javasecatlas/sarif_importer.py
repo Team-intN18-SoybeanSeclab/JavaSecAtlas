@@ -18,9 +18,4 @@ _CONFIDENCE_BY_PRECISION = {
     "very-high": "high",
     "high": "high",
     "medium": "medium",
-    "low": "low",
-}
-
-
-def load_sarif_findings(path: Path) -> list[Finding]:
-    ""
+    "low": "low
