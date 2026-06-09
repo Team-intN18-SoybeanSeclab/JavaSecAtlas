@@ -1242,6 +1242,9 @@ async function scan() {
     state.result = payload.result;
     state.selectedFinding = null;
     render();
+    const highCount = state.result.findings.filter((item) => item.severity === "high").length;
+    const mediumCount = state.result.findings.filter((item) => item.severity === "medium").length;
+    const lowCount = state.result.findings.filter((item) => item.severity === "low").length;
     setStatus(`扫描完成：${state.result.findings.length} 个发现项（高 ${highCount} / 中 ${mediumCount} / 低 ${lowCount}），${state.result.routes.length} 条路由。`);
   } catch (error) {
     setStatus(error.message, true);

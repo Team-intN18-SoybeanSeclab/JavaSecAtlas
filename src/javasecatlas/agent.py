@@ -354,7 +354,14 @@ def review_finding_stream(
     effective_timeout = agent_timeout if agent_timeout is not None else _agent_timeout()
 
     if not effective_url or not effective_key:
-        yield {"type": "error", "message": "未配置 API"}
+        offline_payload = {
+            **payload,
+            "offline_triage": triage_note(_finding_from_dict(finding_dict)),
+        }
+        offline = _offline_review(offline_payload)
+        yield {"type": "status", "message": "未配置 API，生成离线复核记录..."}
+        yield {"type": "chunk", "text": offline["review"]}
+        yield {"type": "done", "files_read": [], "turns": 1, "mode": "offline"}
         return
 
     prompt = build_agent_payload(payload)

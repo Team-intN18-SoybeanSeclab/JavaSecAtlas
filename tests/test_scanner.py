@@ -2,7 +2,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from javasecatlas.agent import build_agent_prompt, review_finding
+from javasecatlas.agent import build_agent_prompt, review_finding, review_finding_stream
 from javasecatlas.cli import build_parser
 from javasecatlas.reporters import write_reports
 from javasecatlas.scanner import scan_project
@@ -57,6 +57,27 @@ class ScannerTest(unittest.TestCase):
         self.assertEqual(review["context"]["source_context"]["file"], finding.file)
         self.assertTrue(review["context"]["source_context"]["lines"])
         self.assertIn("源码上下文", build_agent_prompt(review["context"]))
+
+    def test_streaming_agent_review_falls_back_to_offline_without_api(self):
+        result = scan_project(DEMO)
+        finding = result.findings[0]
+
+        events = list(
+            review_finding_stream(
+                root=DEMO,
+                finding=finding,
+                routes=result.routes,
+                security_annotations=result.security_annotations,
+                radius=4,
+                api_url="",
+                api_key="",
+            )
+        )
+
+        self.assertEqual(events[-1]["type"], "done")
+        self.assertEqual(events[-1]["mode"], "offline")
+        self.assertTrue(any(event["type"] == "chunk" for event in events))
+        self.assertFalse(any(event["type"] == "error" for event in events))
 
     def test_cli_has_gui_command(self):
         parser = build_parser()

@@ -20,6 +20,13 @@ JavaSecAtlas v0.1.0-alpha is the first public alpha release of a lightweight Jav
 - Windows launchers for quick GUI and CLI usage.
 - Vulnerable Spring demo project for smoke testing.
 - Unit tests and GitHub Actions CI workflow.
+- Screenshot gallery for GUI overview, finding detail, Agent review, HTML report, and SARIF report.
+- Project brief, demo result page, and 5-minute walkthrough for portfolio and interview preparation.
+
+## Fixes
+
+- Fixed GUI scan completion status rendering by computing severity counters before formatting the completion message.
+- Streaming Agent review now falls back to an offline review record when no API configuration is present.
 
 ## Quick Start
 
@@ -59,11 +66,11 @@ Findings should be treated as audit leads that require human validation.
 - Dubbo and Shiro-specific deep attack-surface extractors are planned but not implemented in this release.
 - Java parsing is intentionally lightweight in this alpha and may miss complex framework patterns.
 - Rule configuration and source/sink customization are planned for a future release.
-- Screenshots and release assets should be added after GUI/report captures are prepared.
+- GUI/report screenshots are included, but should be refreshed after major UI changes.
 
 ## Next
 
-- Add GUI, finding detail, Agent review, HTML report, and SARIF screenshots.
+- Add an English README.
 - Validate the scanner against Apache Shiro and Apache Dubbo in a read-only, responsible research workflow.
 - Build a v0.2 roadmap around SARIF import, configurable rules, better Java parsing, finding status workflow, and regression samples.
 

@@ -24,7 +24,29 @@ JavaSecAtlas 是一个轻量级 Java 安全审计工作区，用于攻击面提�
 - [项目简介卡片](docs/project-brief.md)
 - [5 分钟项目讲解](docs/project-walkthrough.md)
 - [v0.1.0-alpha Release Notes](docs/release-v0.1.0-alpha.md)
-- [截图占位说明](docs/assets/README.md)
+- [截图说明](docs/assets/README.md)
+
+## 截图
+
+### GUI 概览
+
+![JavaSecAtlas GUI overview](docs/assets/gui-overview.png)
+
+### Finding 详情
+
+![Finding detail with source context](docs/assets/finding-detail.png)
+
+### Agent 复核
+
+![Agent review panel](docs/assets/agent-review.png)
+
+### HTML 报告
+
+![HTML report](docs/assets/html-report.png)
+
+### SARIF 报告
+
+![SARIF report](docs/assets/sarif-report.png)
 
 ## 功能概览
 
@@ -101,7 +123,7 @@ reports/
 
 ## GUI 工作台
 
-截图可放在 `docs/assets/`。当前仓库先保留截图文件名约定，避免在没有图片时展示失效链接。
+截图保存在 `docs/assets/`。
 
 - `docs/assets/gui-overview.png`：GUI 首页和扫描概览。
 - `docs/assets/finding-detail.png`：finding 详情、源码上下文和修复建议。

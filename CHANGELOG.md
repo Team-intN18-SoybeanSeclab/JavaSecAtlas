@@ -27,6 +27,12 @@ All notable changes to JavaSecAtlas will be documented in this file.
 - Demo result documentation for the built-in Spring vulnerable project.
 - Project brief, 5-minute walkthrough, release notes, and screenshot asset placeholders for portfolio/release preparation.
 - README sections for verifiable status, demo output, showcase materials, and capability boundaries.
+- README screenshot gallery covering GUI overview, finding detail, Agent review, HTML report, and SARIF report.
+
+### Fixed
+
+- Fixed GUI scan completion status rendering by computing severity counters before formatting the completion message.
+- Streaming Agent review now falls back to an offline review record when no API configuration is present, matching the non-streaming review behavior.
 
 ### Security and Scope
 
@@ -43,7 +49,6 @@ All notable changes to JavaSecAtlas will be documented in this file.
 
 ### Next
 
-- Add official release assets and screenshots.
 - Add an English README.
 - Validate the scanner against Apache Shiro and Apache Dubbo in a read-only, responsible research workflow.
 - Build a v0.2 roadmap around SARIF import, configurable rules, better Java parsing, and regression samples.
