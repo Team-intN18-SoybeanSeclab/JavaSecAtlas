@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "javasecatlas"
-version = "0.1.0"
+version = "1.2.0"
 description = "A lightweight Java security audit workspace for attack-surface extraction, heuristic rules, and audit reports."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -29,4 +29,3 @@ javasecatlas = "javasecatlas.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-

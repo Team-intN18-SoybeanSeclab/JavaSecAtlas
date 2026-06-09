@@ -87,6 +87,26 @@ class ScannerTest(unittest.TestCase):
         self.assertEqual(args.target, str(DEMO))
         self.assertTrue(args.no_browser)
 
+    def test_cli_scan_accepts_repeated_sarif_imports(self):
+        parser = build_parser()
+        args = parser.parse_args(
+            [
+                "scan",
+                "--target",
+                str(DEMO),
+                "--format",
+                "html",
+                "--import-sarif",
+                "semgrep.sarif",
+                "--import-sarif",
+                "codeql.sarif",
+            ]
+        )
+
+        self.assertEqual(args.command, "scan")
+        self.assertEqual(args.format, ["html"])
+        self.assertEqual(args.import_sarif, ["semgrep.sarif", "codeql.sarif"])
+
 
 if __name__ == "__main__":
     unittest.main()

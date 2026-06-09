@@ -4,18 +4,18 @@ JavaSecAtlas 是一个轻量级 Java 安全审计工作区，用于攻击面提�
 
 它面向 Java/Spring 代码审计流程：审计人员可以在深入人工分析前，先快速获得暴露路由、安全注解、可疑 sink、源码上下文和 AI 辅助研判。
 
-> 当前状态：`v0.1.0-alpha`。本项目使用实用型启发式规则，配合可选 AI 复核。不声称具备完整污点分析能力，也不直接确认漏洞可利用性。
+> 当前状态：`v1.2.0`。本项目定位为 Java/Spring 审计工作台：内置启发式规则用于审计准备，外部 SARIF 导入用于汇总 Semgrep、CodeQL 等工具结果。不声称替代 Semgrep、CodeQL、Fortify 或完整污点分析平台，也不直接确认漏洞可利用性。
 
 ## 当前可验证状态
 
 | 项目 | 状态 |
 |---|---|
-| 版本 | `v0.1.0-alpha` |
+| 版本 | `v1.2.0` |
 | 运行方式 | Windows 一键启动、CLI、Python module |
 | Demo 目标 | `examples/spring-vuln-demo` |
 | Demo 扫描结果 | 2 个 Java 文件、5 个 Spring 路由、14 条 findings |
 | 报告格式 | JSON、Markdown、HTML、SARIF |
-| 测试 | `python -m unittest discover -s tests`，4 个测试通过 |
+| 测试 | `python -m unittest discover -s tests`，7 个测试通过 |
 | 当前定位 | 轻量级审计工作区 / 规则原型 / AI 辅助复核流程 |
 
 ## 展示材料
@@ -23,28 +23,16 @@ JavaSecAtlas 是一个轻量级 Java 安全审计工作区，用于攻击面提�
 - [Demo 扫描结果](docs/demo-results.md)
 - [项目简介卡片](docs/project-brief.md)
 - [5 分钟项目讲解](docs/project-walkthrough.md)
-- [v0.1.0-alpha Release Notes](docs/release-v0.1.0-alpha.md)
+- [v1.2.0 Release Notes](docs/release-v1.2.0.md)
 - [截图说明](docs/assets/README.md)
 
 ## 截图
 
-### GUI 概览
+### 审计工作台概览
 
 ![JavaSecAtlas GUI overview](docs/assets/gui-overview.png)
 
-### Finding 详情
-
-![Finding detail with source context](docs/assets/finding-detail.png)
-
-### Agent 复核
-
-![Agent review panel](docs/assets/agent-review.png)
-
-### HTML 报告
-
-![HTML report](docs/assets/html-report.png)
-
-### SARIF 报告
+### V1.2 SARIF 导入报告
 
 ![SARIF report](docs/assets/sarif-report.png)
 
@@ -55,6 +43,7 @@ JavaSecAtlas 是一个轻量级 Java 安全审计工作区，用于攻击面提�
 - 提取常见鉴权注解，包括 Shiro `@RequiresPermissions`、Shiro `@RequiresRoles`、Spring Security `@PreAuthorize`、`@Secured` 和 `@RolesAllowed`。
 - 内置 Java 安全规则：SSRF、XXE、SpEL 注入、路径穿越、不安全文件上传。
 - 生成 JSON、Markdown、HTML 和 SARIF 报告。
+- 导入 Semgrep / CodeQL SARIF 2.1.0 结果，并与 JavaSecAtlas 原生 findings 合并到同一套 JSON、Markdown、HTML、SARIF 报告中。
 - 提供本地浏览器 GUI，支持一键启动、文件夹浏览选择、严重性分色指标、键盘快捷键导航、实时流式输出。
 - 内置 AI Agent 复核，支持任意 OpenAI 兼容 API，直接在 GUI 中配置。
 - Agent 可在复核过程中按需读取项目中任意源码文件（多轮工具调用）。
@@ -126,10 +115,7 @@ reports/
 截图保存在 `docs/assets/`。
 
 - `docs/assets/gui-overview.png`：GUI 首页和扫描概览。
-- `docs/assets/finding-detail.png`：finding 详情、源码上下文和修复建议。
-- `docs/assets/agent-review.png`：Agent 单项复核或批量复核输出。
-- `docs/assets/html-report.png`：HTML 报告。
-- `docs/assets/sarif-report.png`：SARIF 报告或导入效果。
+- `docs/assets/sarif-report.png`：V1.2 外部 SARIF 导入后的报告 finding。
 
 ### 键盘快捷键
 
@@ -193,6 +179,7 @@ GUI 参数：
 --target, -t    目标 Java 项目目录。
 --out, -o       输出目录。默认：reports。
 --format, -f    all、json、markdown、md、html 或 sarif。可以传入多次。
+--import-sarif  导入外部 SARIF 2.1.0 文件。可以传入多次。
 --fail-on       none、high、medium 或 low。当发现达到阈值的 finding 时返回非 0。
 ```
 
@@ -202,6 +189,33 @@ GUI 参数：
 python -m javasecatlas gui -t examples/spring-vuln-demo
 python -m javasecatlas scan -t examples/spring-vuln-demo -o reports -f html -f sarif
 python -m javasecatlas scan -t C:\path\to\spring-app -o audit-output --fail-on high
+```
+
+## Import Semgrep / CodeQL SARIF
+
+JavaSecAtlas V1.2 可以把 Semgrep、CodeQL 等外部工具生成的 SARIF 2.1.0 结果导入为 `external.<tool>.<ruleId>` findings，并保留 `external-sarif`、`tool:semgrep` 或 `tool:codeql` 等标签。导入结果会和原生 Java/Spring 审计线索一起输出到 JSON、Markdown、HTML 和 SARIF 报告，便于后续人工研判、Agent 复核和交付整理。
+
+这是一层审计工作流编排与报告聚合能力，不是新的 SAST 引擎，也不替代 Semgrep、CodeQL、Fortify 或其他专业扫描器。
+
+Semgrep 示例：
+
+```powershell
+semgrep scan --config auto --sarif --output semgrep.sarif C:\path\to\spring-app
+python -m javasecatlas scan -t C:\path\to\spring-app -o audit-output -f all --import-sarif semgrep.sarif
+```
+
+CodeQL 示例：
+
+```powershell
+codeql database create codeql-db --language=java --source-root C:\path\to\spring-app
+codeql database analyze codeql-db codeql/java-queries --format=sarif-latest --output codeql.sarif
+python -m javasecatlas scan -t C:\path\to\spring-app -o audit-output -f html -f sarif --import-sarif codeql.sarif
+```
+
+多个 SARIF 文件可以重复传入：
+
+```powershell
+python -m javasecatlas scan -t C:\path\to\spring-app -o audit-output -f all --import-sarif semgrep.sarif --import-sarif codeql.sarif
 ```
 
 ## Agent Review
@@ -244,7 +258,7 @@ Agent 模块将发现项发送至任意 OpenAI 兼容的 chat completions API �
 
 ## 规则模型
 
-JavaSecAtlas v0.1.0 的规则刻意保持简单、可审计：
+JavaSecAtlas v1.2.0 的内置规则刻意保持简单、可审计：
 
 1. 查找敏感 Java/Spring API。
 2. 检查附近代码是否存在请求可控输入。
@@ -272,6 +286,7 @@ JavaSecAtlas/
     cli.py                    # CLI 参数解析
     gui.py                    # 浏览器 GUI + HTTP 服务器
     scanner.py                # 核心扫描器：文件/路由/注解提取
+    sarif_importer.py         # 外部 Semgrep / CodeQL SARIF 结果导入
     models.py                 # 数据类：Finding、Route、ScanResult 等
     reporters.py              # JSON/Markdown/HTML/SARIF 报告生成
     triage.py                 # 确定性 triage notes
@@ -299,7 +314,7 @@ python -m unittest discover -s tests
 
 ## 路线图
 
-- CodeQL 和 Semgrep SARIF 导入。
+- 更多外部 SARIF 生产工具适配。
 - 可配置规则包。
 - 改进 Java 方法和注解解析。
 - Finding 状态工作流（已确认 / 误报 / 待复核）。

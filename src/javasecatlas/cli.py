@@ -5,6 +5,7 @@ from pathlib import Path
 
 from .gui import serve_gui
 from .reporters import write_reports
+from .sarif_importer import load_sarif_findings
 from .scanner import scan_project
 
 
@@ -22,7 +23,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--format",
         "-f",
         action="append",
-        default=["all"],
+        default=None,
         choices=["all", "json", "markdown", "md", "html", "sarif"],
         help="report format; can be passed multiple times",
     )
@@ -31,6 +32,13 @@ def build_parser() -> argparse.ArgumentParser:
         choices=["none", "high", "medium", "low"],
         default="none",
         help="return non-zero when findings at or above this severity exist",
+    )
+    scan.add_argument(
+        "--import-sarif",
+        action="append",
+        default=[],
+        metavar="PATH",
+        help="import external SARIF 2.1.0 findings from Semgrep, CodeQL, or another SARIF producer",
     )
 
     gui = subparsers.add_parser("gui", help="launch the local browser-based audit workbench")
@@ -55,11 +63,24 @@ def main(argv: list[str] | None = None) -> int:
             parser.error(f"target does not exist or is not a directory: {target}")
 
         result = scan_project(target)
-        written = write_reports(result, Path(args.out).resolve(), args.format)
+        imported_count = 0
+        for sarif_path in args.import_sarif:
+            imported_path = Path(sarif_path).expanduser().resolve()
+            if not imported_path.exists() or not imported_path.is_file():
+                parser.error(f"SARIF file does not exist or is not a file: {imported_path}")
+            try:
+                imported_findings = load_sarif_findings(imported_path)
+            except (OSError, ValueError) as exc:
+                parser.error(f"failed to import SARIF file {imported_path}: {exc}")
+            result.findings.extend(imported_findings)
+            imported_count += len(imported_findings)
+
+        written = write_reports(result, Path(args.out).resolve(), args.format or ["all"])
 
         print(f"JavaSecAtlas scanned: {target}")
         print(f"Java files: {result.project.java_files}")
         print(f"Routes: {len(result.routes)}")
+        print(f"Imported SARIF findings: {imported_count}")
         print(f"Findings: {len(result.findings)}")
         for path in written:
             print(f"Wrote: {path}")

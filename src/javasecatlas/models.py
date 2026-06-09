@@ -59,8 +59,7 @@ class ScanResult:
         default_factory=lambda: datetime.now(timezone.utc).isoformat()
     )
     tool: str = "JavaSecAtlas"
-    version: str = "0.1.0"
+    version: str = "1.2.0"
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
-

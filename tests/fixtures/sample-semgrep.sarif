@@ -1,0 +1,63 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Semgrep OSS",
+          "semanticVersion": "1.80.0",
+          "rules": [
+            {
+              "id": "java.lang.security.audit.crypto.use-of-md5.use-of-md5",
+              "name": "Use of MD5",
+              "shortDescription": {
+                "text": "Use of MD5"
+              },
+              "fullDescription": {
+                "text": "MD5 is a weak hash algorithm for security-sensitive data."
+              },
+              "help": {
+                "text": "Use SHA-256 or a dedicated password hashing algorithm where appropriate."
+              },
+              "helpUri": "https://semgrep.dev/r/java.lang.security.audit.crypto.use-of-md5.use-of-md5",
+              "properties": {
+                "precision": "high",
+                "tags": [
+                  "CWE-328",
+                  "OWASP-A02:2021",
+                  "security"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "java.lang.security.audit.crypto.use-of-md5.use-of-md5",
+          "level": "warning",
+          "message": {
+            "text": "Detected MD5 hash algorithm."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/acme/Crypto.java"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 17,
+                  "snippet": {
+                    "text": "MessageDigest.getInstance(\"MD5\")"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
